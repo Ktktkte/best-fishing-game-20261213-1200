@@ -1,0 +1,175 @@
+/* Golden Hour Pier — style.css
+   Full-viewport canvas; HUD and panels float above the sky, never over
+   the water. System fonts only, no external assets. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1a2436;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #e8e2d2;
+}
+
+#game-canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  cursor: crosshair;
+}
+
+/* --- HUD top bar --- */
+#hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 10px 12px;
+  pointer-events: none;
+  z-index: 10;
+}
+.hud-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.hud-pill {
+  background: rgba(10, 16, 26, 0.72);
+  border: 1px solid rgba(232, 226, 210, 0.35);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hud-btn {
+  pointer-events: auto;
+  background: rgba(242, 165, 65, 0.9);
+  color: #241a08;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hud-btn:hover { background: #ffc65c; }
+
+/* --- Side panels: day log + shop, right edge, above the water --- */
+.panel {
+  position: fixed;
+  top: 56px;
+  right: 12px;
+  width: 248px;
+  background: rgba(10, 16, 26, 0.78);
+  border: 1px solid rgba(232, 226, 210, 0.3);
+  border-radius: 12px;
+  padding: 10px 14px;
+  z-index: 9;
+  backdrop-filter: blur(2px);
+}
+.panel h2 {
+  margin: 0 0 6px 0;
+  font-size: 16px;
+  color: #ffd98a;
+}
+.panel p { margin: 4px 0; font-size: 13px; line-height: 1.45; }
+#log-list { margin: 4px 0; padding-left: 20px; font-size: 13px; line-height: 1.6; }
+#log-list li { margin-bottom: 2px; }
+#log-empty { color: #b9b2a0; font-style: italic; }
+
+#shop-panel {
+  top: auto;
+  left: 12px;
+  right: auto;
+  bottom: 12px;
+  transform: translateX(-120%);
+  /* No transition: the panel must be fully in place in staged screenshots. */
+}
+#shop-panel.open { transform: translateX(0); }
+#shop-list { list-style: none; margin: 6px 0; padding: 0; font-size: 13px; }
+#shop-list li { margin-bottom: 8px; display: flex; flex-direction: column; gap: 3px; }
+.shop-btn {
+  background: #2f7fb0;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.shop-btn:hover:not(:disabled) { background: #3f97cc; }
+.shop-btn:disabled { background: #3a4556; color: #9aa3b2; cursor: default; }
+.shop-note { color: #b9b2a0; font-size: 12px; }
+
+/* --- Hint + lost-fish lines, bottom centre --- */
+#hint-line, #lost-line {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 10px;
+  margin: 0;
+  background: rgba(10, 16, 26, 0.66);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 13px;
+  z-index: 9;
+  white-space: nowrap;
+  max-width: 92vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#lost-line { bottom: 46px; color: #ffb3a7; }
+
+/* --- Full screens: title + day end --- */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 12, 22, 0.45);
+  z-index: 20;
+}
+.screen-card {
+  background: rgba(12, 20, 32, 0.92);
+  border: 1px solid rgba(242, 165, 65, 0.55);
+  border-radius: 16px;
+  padding: 28px 36px;
+  max-width: 560px;
+  text-align: center;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+}
+.screen-card h1 {
+  margin: 0 0 8px 0;
+  font-size: 38px;
+  color: #ffd98a;
+  letter-spacing: 0.5px;
+}
+.tagline { font-size: 16px; color: #e8e2d2; margin: 0 0 14px 0; }
+.howto { font-size: 14px; line-height: 1.7; color: #cfc8b4; text-align: left; }
+.big-btn {
+  margin-top: 14px;
+  background: #f2a541;
+  color: #241a08;
+  border: none;
+  border-radius: 999px;
+  padding: 13px 34px;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.big-btn:hover { background: #ffc65c; }
+#dayend-stats { font-size: 16px; line-height: 1.6; text-align: left; }
+#dayend-stats p { margin: 4px 0; }
+
+@media (max-width: 760px) {
+  .panel { width: 200px; }
+  .screen-card h1 { font-size: 28px; }
+  #hint-line, #lost-line { font-size: 11px; }
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Hour Pier — Fishing Game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- HUD: top bar, always above the water -->
+  <header id="hud">
+    <div class="hud-group">
+      <span id="hud-coins" class="hud-pill">0 coins</span>
+      <span id="hud-creel" class="hud-pill">Creel: 0/8</span>
+      <span id="hud-clock" class="hud-pill">5:00</span>
+    </div>
+    <div class="hud-group">
+      <span id="hud-spot" class="hud-pill">Pier</span>
+      <span id="hud-time" class="hud-pill">Dusk</span>
+      <button id="btn-shop" class="hud-btn">Shop (B)</button>
+      <button id="btn-mute" class="hud-btn">Mute (M)</button>
+    </div>
+  </header>
+
+  <!-- Day log: right side, above the water line -->
+  <aside id="log-panel" class="panel">
+    <h2>Day Log</h2>
+    <p id="log-empty">No catches yet — cast a line!</p>
+    <ol id="log-list"></ol>
+  </aside>
+
+  <!-- Shop: slides in from the right -->
+  <aside id="shop-panel" class="panel">
+    <h2>Tackle Shop</h2>
+    <p class="shop-balance">You have <span id="shop-coins">0 coins</span></p>
+    <ul id="shop-list"></ul>
+    <p class="shop-note">Better rod: longer casts, tires fish faster.<br>
+    Better line: higher snap limit.<br>
+    Better bait: fish bite sooner.</p>
+  </aside>
+
+  <p id="hint-line"></p>
+  <p id="lost-line" style="display:none"></p>
+
+  <!-- Title screen -->
+  <div id="title-screen" class="screen">
+    <div class="screen-card">
+      <h1>Golden Hour Pier</h1>
+      <p class="tagline">A sunset fishing game. Eight catches before dark — how much is your day worth?</p>
+      <p class="howto">
+        Aim with the mouse, <strong>click</strong> or press <strong>Space</strong> to cast.<br>
+        When the bobber dips and <strong>!</strong> flashes, hold mouse / Space to reel.<br>
+        Watch the <strong>tension meter</strong>: release to let it drop, or the line snaps.<br>
+        Tire the fish out to land it. Spend earnings in the shop (<strong>B</strong>).<br>
+        <strong>1 / 2 / 3</strong> switch spot &nbsp;·&nbsp; <strong>M</strong> mute &nbsp;·&nbsp; <strong>R</strong> restart
+      </p>
+      <button id="btn-begin" class="big-btn">Begin Fishing</button>
+    </div>
+  </div>
+
+  <!-- Day-end screen -->
+  <div id="dayend-screen" class="screen" style="display:none">
+    <div class="screen-card">
+      <h1>The Day Is Done</h1>
+      <p class="tagline">The sun has set on the pier.</p>
+      <div id="dayend-stats"></div>
+      <button id="btn-again" class="big-btn">Fish Another Day</button>
+    </div>
+  </div>
+
+  <script src="src/config.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/world.js"></script>
+  <script src="src/input.js"></script>
+  <script src="src/fishing.js"></script>
+  <script src="src/render.js"></script>
+  <script src="src/shots.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
